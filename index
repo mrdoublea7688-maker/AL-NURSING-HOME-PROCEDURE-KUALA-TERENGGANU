@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AL Nursing">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0f1a">
+<title>AL Nursing Home Procedure</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="jspdf-s" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>tailwind.config={theme:{extend:{fontFamily:{inter:['Inter','sans-serif']}}}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{font-family:'Inter',sans-serif;background:#0a0f1a;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
+.home-bg{background:linear-gradient(170deg,#0c1929,#0a2342 30%,#0d3b66 60%,#0a2342 85%,#0c1929);min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden}
+.bg-dots{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#38bdf8 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.bg-glow{position:absolute;border-radius:50%;pointer-events:none}
+.glow-a{width:280px;height:280px;top:-60px;right:-60px;background:radial-gradient(circle,rgba(56,189,248,.15),transparent 70%)}
+.glow-b{width:220px;height:220px;bottom:80px;left:-50px;background:radial-gradient(circle,rgba(14,165,233,.12),transparent 70%)}
+.svc-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.svc-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.quote-box{position:relative;padding:16px 22px;background:linear-gradient(135deg,rgba(56,189,248,.1),rgba(6,182,212,.04));border:1px solid rgba(56,189,248,.15);border-radius:18px}
+.quote-box::before{content:'"';position:absolute;top:-6px;left:14px;font-size:56px;color:rgba(56,189,248,.25);font-family:Georgia,serif;line-height:1}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.shim{background:linear-gradient(90deg,#38bdf8,#06b6d4,#22d3ee,#38bdf8);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.float-anim{animation:float 3s ease-in-out infinite}
+@keyframes pulse-ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.pulse-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;position:relative}
+.pulse-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #22c55e;animation:pulse-ring 2s ease-out infinite}
+.wa-btn{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:14px;padding:14px 24px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,.35);text-decoration:none}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,.25),transparent)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-box{background:linear-gradient(170deg,#0f1d32,#0a2342,#0d3b66);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:24px;width:100%;max-width:460px;margin-bottom:env(safe-area-inset-bottom,16px);position:relative}
+.inp{width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:11px;color:#fff;font-size:16px;font-family:'Inter',sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='rgba(255,255,255,.4)' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select.inp option{background:#0a2342;color:#fff}
+.btn-p{background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:#fff;border:none;border-radius:11px;padding:14px 20px;font-size:15px;font-weight:600;cursor:pointer;width:100%;font-family:'Inter',sans-serif}
+.btn-g{background:transparent;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:10px 16px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-ok{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
+.dash{background:linear-gradient(170deg,#0c1929,#0a2342,#0d3b66);min-height:100vh;min-height:100dvh}
+.tab-b{padding:9px 14px;border-radius:9px;font-size:12px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.4);background:transparent;border:none;font-family:'Inter',sans-serif;white-space:nowrap}
+.tab-b.on{background:rgba(56,189,248,.12);color:#38bdf8}
+.stat-c{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;flex:1}
+.row{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 14px}
+.badge{padding:3px 8px;border-radius:16px;font-size:10px;font-weight:600;display:inline-block}
+.b-pend{background:rgba(234,179,8,.12);color:#facc15}.b-paid{background:rgba(34,197,94,.12);color:#4ade80}
+.b-aff{background:rgba(56,189,248,.12);color:#38bdf8}.b-cust{background:rgba(168,85,247,.12);color:#c084fc}
+.sub-tab{padding:7px 14px;border-radius:8px;font-size:11px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.35);background:transparent;border:none;font-family:'Inter',sans-serif}
+.sub-tab.on{background:rgba(56,189,248,.15);color:#38bdf8}
+.other-r{display:flex;gap:6px;align-items:center;margin-bottom:6px}.other-r input{flex:1}
+.login-btn{position:fixed;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:99999;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .2s;font-size:18px}
+.login-btn:active{transform:scale(.92);background:rgba(56,189,248,.2)}
+.photo-box{width:100%;height:100px;border-radius:12px;border:2px dashed rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;overflow:hidden;position:relative;background:rgba(255,255,255,.02)}
+.photo-box.has-img{border-style:solid;border-color:rgba(34,197,94,.3)}
+.photo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-label{color:rgba(255,255,255,.25);font-size:10px;text-align:center;line-height:1.3}
+.photo-btns{display:flex;gap:6px;margin-top:6px}
+.photo-btns button{flex:1;padding:8px;border-radius:8px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:4px}
+.pb-cam{background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.3);color:#38bdf8}
+.pb-file{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5)}
+.pb-rm{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171}
+.safe-t{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.img-viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+.img-viewer img{max-width:90vw;max-height:60vh;border-radius:12px;object-fit:contain}
+.share-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;text-align:center}
+</style>
+</head>
+<body class="font-inter">
+<div id="jspdf-err" style="display:none;position:fixed;bottom:12px;left:12px;right:12px;background:rgba(239,68,68,.95);color:#fff;padding:12px 14px;border-radius:10px;font-size:12px;z-index:999;text-align:center"></div>
+
+<div id="img-viewer" class="img-viewer" onclick="if(event.target===this||event.target.tagName==='BUTTON')this.style.display='none'">
+<button style="position:absolute;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));background:rgba(255,255,255,.1);border:none;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;cursor:pointer;z-index:1" onclick="document.getElementById('img-viewer').style.display='none'">✕</button>
+<img id="img-viewer-src" src="" alt="">
+<button onclick="dlViewerImg()" style="padding:10px 20px;border-radius:10px;background:rgba(56,189,248,.2);border:1px solid rgba(56,189,248,.3);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">📥 Simpan Gambar</button>
+</div>
+
+<button class="login-btn" id="login-btn-top" onclick="opModal('m-login')" title="Staff Login">🔒</button>
+
+<!-- LOGIN -->
+<div id="m-login" class="modal-bg"><div class="modal-box"><button onclick="clModal('m-login')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><div style="text-align:center;margin-bottom:20px"><img src="https://z-cdn-media.chatglm.cn/files/1f73ccd3-5fae-468f-aa00-c5ebb141d28b.jpeg?auth_key=1879467471-71f13b456ea74954992329cd4cf1068e-0-d92d26beaaadc6ad2a090e6824017bc5" width="56" height="56" style="border-radius:8px;margin:0 auto 8px;display:block" onerror="this.style.display='none'"><p style="color:#fff;font-weight:700;font-size:15px">Staff Login</p></div><div style="display:flex;flex-direction:column;gap:12px"><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Nickname</label><input id="l-nick" class="inp" placeholder="contoh: RAMLAH" autocomplete="off"></div><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Affiliate Number</label><input id="l-num" class="inp" placeholder="contoh: 029" autocomplete="off"></div><button class="btn-p" onclick="doLogin()">Log Masuk</button></div><p style="text-align:center;margin-top:16px"><button onclick="clModal('m-login');opModal('m-reg')" style="background:none;border:none;color:#38bdf8;font-size:13px;cursor:pointer">New User? Daftar di sini</button></p></div></div>
+
+<!-- REGISTER -->
+<div id="m-reg" class="modal-bg"><div class="modal-box"><button onclick="clModal('m-reg')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><h3 style="color:#fff;font-weight:700;font-size:15px;margin-bottom:4px;text-align:center">Daftar Affiliate Staff</h3><p style="color:rgba(255,255,255,.4);font-size:11px;text-align:center;margin-bottom:16px">Semua gambar wajib diisi untuk pengesahan</p><div style="display:flex;flex-direction:column;gap:12px">
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Full Name (Seperti IC)</label><input id="r-name" class="inp" placeholder="Nama penuh"></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">IC Number</label><input id="r-ic" class="inp" placeholder="900101-XX-XXXX"></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Address</label><input id="r-addr" class="inp" placeholder="Alamat penuh"></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Nickname (Untuk Login)</label><input id="r-nick" class="inp" placeholder="contoh: RAMLAH" autocomplete="off"></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">📷 Gambar IC Depan <span style="color:#f87171">*</span></label><div id="ic-f-box" class="photo-box"><span class="photo-label">Tap untuk<br>ambil gambar</span></div><input type="hidden" id="r-icf" value=""><input type="file" id="ic-f-cam" accept="image/jpeg,image/png,image/webp" capture="environment" style="display:none"><input type="file" id="ic-f-gal" accept="image/jpeg,image/png,image/webp" style="display:none"><div class="photo-btns"><button class="pb-cam" onclick="event.stopPropagation();trigFile('ic-f-cam')">📷 Kamera</button><button class="pb-file" onclick="event.stopPropagation();trigFile('ic-f-gal')">📁 Gallery</button><button class="pb-rm" style="display:none" id="ic-f-rm" onclick="event.stopPropagation();rmPhoto('ic-f')">✕ Buang</button></div></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">📷 Gambar IC Belakang <span style="color:#f87171">*</span></label><div id="ic-b-box" class="photo-box"><span class="photo-label">Tap untuk<br>ambil gambar</span></div><input type="hidden" id="r-icb" value=""><input type="file" id="ic-b-cam" accept="image/jpeg,image/png,image/webp" capture="environment" style="display:none"><input type="file" id="ic-b-gal" accept="image/jpeg,image/png,image/webp" style="display:none"><div class="photo-btns"><button class="pb-cam" onclick="event.stopPropagation();trigFile('ic-b-cam')">📷 Kamera</button><button class="pb-file" onclick="event.stopPropagation();trigFile('ic-b-gal')">📁 Gallery</button><button class="pb-rm" style="display:none" id="ic-b-rm" onclick="event.stopPropagation();rmPhoto('ic-b')">✕ Buang</button></div></div>
+<div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">🤳 Selfie <span style="color:#f87171">*</span></label><div id="selfie-box" class="photo-box"><span class="photo-label">Tap untuk<br>ambil selfie</span></div><input type="hidden" id="r-selfie" value=""><input type="file" id="selfie-cam" accept="image/jpeg,image/png,image/webp" capture="user" style="display:none"><input type="file" id="selfie-gal" accept="image/jpeg,image/png,image/webp" style="display:none"><div class="photo-btns"><button class="pb-cam" onclick="event.stopPropagation();trigFile('selfie-cam')">📷 Kamera</button><button class="pb-file" onclick="event.stopPropagation();trigFile('selfie-gal')">📁 Gallery</button><button class="pb-rm" style="display:none" id="selfie-rm" onclick="event.stopPropagation();rmPhoto('selfie')">✕ Buang</button></div></div>
+<button class="btn-p" onclick="doReg()">Daftar</button>
+</div></div></div>
+
+<!-- CONFIRM -->
+<div id="m-cfm" class="modal-bg"><div class="modal-box" style="max-width:360px;text-align:center"><div style="font-size:40px;margin-bottom:12px">🛡️</div><p style="color:#fff;font-weight:700;font-size:15px;margin-bottom:4px">Pengesahan</p><p id="cfm-msg" style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px"></p><div style="display:flex;gap:12px"><button class="btn-g" style="flex:1" onclick="clModal('m-cfm')">Batal</button><button id="cfm-yes" class="btn-p" style="flex:1">Sahkan</button></div></div></div>
+
+<!-- SHOW ID -->
+<div id="m-id" class="modal-bg"><div class="modal-box" style="max-width:360px;text-align:center"><div style="font-size:40px;margin-bottom:12px">✅</div><p style="color:#fff;font-weight:700;font-size:17px;margin-bottom:4px">Pendaftaran Berjaya!</p><p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:16px">Simpan ID ini untuk log masuk</p><div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;margin-bottom:20px"><p style="color:rgba(255,255,255,.4);font-size:10px;margin-bottom:4px">AFFILIATE NUMBER ANDA</p><p id="new-id" style="color:#38bdf8;font-size:36px;font-weight:900;letter-spacing:4px">001</p></div><button class="btn-p" onclick="clModal('m-id')">OK</button></div></div>
+
+<!-- VIEW AFFILIATE -->
+<div id="m-view-aff" class="modal-bg"><div class="modal-box"><button onclick="clModal('m-view-aff')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><h3 style="color:#fff;font-weight:700;font-size:15px;margin-bottom:16px;text-align:center">Profil Affiliate</h3><div style="text-align:center;margin-bottom:16px"><div id="av-no-selfie" style="width:80px;height:80px;border-radius:20px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><span style="color:rgba(255,255,255,.2);font-size:28px">👤</span></div><img id="av-selfie" src="" style="width:80px;height:80px;border-radius:20px;object-fit:cover;border:2px solid rgba(56,189,248,.3);display:none;margin:0 auto 8px"><p id="av-name" style="color:#fff;font-weight:700;font-size:16px"></p><p style="color:rgba(255,255,255,.4);font-size:12px">Affiliate <span id="av-id" style="color:#38bdf8;font-weight:700"></span></p></div><div style="display:flex;flex-direction:column;gap:10px"><div style="background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px"><p style="color:rgba(255,255,255,.35);font-size:10px;margin-bottom:2px">Nickname</p><p id="av-nick" style="color:#fff;font-size:13px;font-weight:500"></p></div><div style="background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px"><p style="color:rgba(255,255,255,.35);font-size:10px;margin-bottom:2px">IC Number</p><p id="av-ic" style="color:#fff;font-size:13px;font-weight:500"></p></div><div style="background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px"><p style="color:rgba(255,255,255,.35);font-size:10px;margin-bottom:2px">Alamat</p><p id="av-addr" style="color:#fff;font-size:13px;font-weight:500"></p></div></div><div class="divider" style="margin:16px 0"></div><p style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;margin-bottom:10px">Gambar IC</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><div id="av-ic-f-wrap" style="text-align:center;display:none"><img id="av-ic-f" src="" style="width:120px;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1);cursor:pointer" onclick="openImgViewer(this.src)"><p style="color:rgba(255,255,255,.3);font-size:10px;margin-top:4px">IC Depan</p></div><div id="av-ic-b-wrap" style="text-align:center;display:none"><img id="av-ic-b" src="" style="width:120px;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1);cursor:pointer" onclick="openImgViewer(this.src)"><p style="color:rgba(255,255,255,.3);font-size:10px;margin-top:4px">IC Belakang</p></div></div><div id="av-no-ic" style="text-align:center;padding:16px 0"><p style="color:rgba(255,255,255,.2);font-size:12px">Tiada gambar IC dimuat naik</p></div></div></div>
+
+<!-- ADD PROCEDURE -->
+<div id="m-proc" class="modal-bg"><div class="modal-box"><button onclick="clModal('m-proc')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><h3 style="color:#fff;font-weight:700;font-size:15px;margin-bottom:16px">Tambah Prosedur</h3><div style="display:flex;flex-direction:column;gap:12px"><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Servis</label><select id="p-svc" class="inp" onchange="onSvcChange()"><option value="">Pilih Servis</option><option value="iv">IV Drip</option><option value="wm">Wound Dressing - Minor</option><option value="wj">Wound Dressing - Major</option><option value="cbd">Tukar Tiub Kencing (CBD)</option><option value="ryle">Tukar Tiub Makan (Ryle's Tube)</option><option value="other">Others</option></select></div><div id="p-extra" style="display:none"></div><div id="p-rate-box" style="display:none;text-align:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.05)"><span style="color:rgba(255,255,255,.4);font-size:11px">Harga</span><p id="p-rate" style="color:#38bdf8;font-size:20px;font-weight:700;margin-top:4px">RM 0</p></div><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Nama Customer</label><input id="p-cust" class="inp" placeholder="Nama customer"></div><div style="display:flex;gap:12px"><div style="flex:1"><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Tarikh</label><input id="p-date" type="date" class="inp"></div><div style="flex:1"><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Masa</label><input id="p-time" type="time" class="inp"></div></div><button class="btn-p" onclick="addProc()">Tambah ke Cart</button></div></div></div>
+
+<!-- INVOICE -->
+<div id="m-inv" class="modal-bg"><div class="modal-box" style="max-width:480px"><button onclick="clModal('m-inv')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><h3 style="color:#fff;font-weight:700;font-size:15px;margin-bottom:12px">Invoice Affiliate</h3><div id="inv-html" style="background:#fff;border-radius:12px;padding:20px;color:#1f2937;font-size:12px;margin-bottom:16px"></div><button id="btn-dl-inv" class="btn-p" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="dlInv()">📥 Muat Turun PDF</button></div></div>
+
+<!-- CUSTOMER BILL -->
+<div id="m-bill" class="modal-bg"><div class="modal-box"><button onclick="clModal('m-bill')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><h3 style="color:#fff;font-weight:700;font-size:15px;margin-bottom:16px">Jana Bil Customer</h3><div style="display:flex;flex-direction:column;gap:12px"><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Nama Customer *</label><input id="b-name" class="inp" placeholder="Nama"></div><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Alamat *</label><input id="b-addr" class="inp" placeholder="Alamat penuh"></div><div><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">No. Telefon *</label><input id="b-phone" class="inp" placeholder="01X-XXXXXXX"></div><div class="divider" style="margin:4px 0"></div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><p style="color:rgba(255,255,255,.4);font-size:11px;font-weight:600;text-transform:uppercase">Item & Harga</p><button style="background:none;border:none;color:#38bdf8;font-size:12px;cursor:pointer" onclick="addBillRow()">+ Tambah</button></div><div id="b-rows"></div><div class="divider" style="margin:4px 0"></div><div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2)"><span style="color:#fff;font-weight:600;font-size:14px">JUMLAH</span><span id="b-total" style="color:#38bdf8;font-weight:700;font-size:18px">RM 0.00</span></div><button id="btn-gen-bill" class="btn-p" style="display:flex;align-items:center;justify-content:center;gap:8px" onclick="genBill()">📄 Jana PDF</button></div></div></div>
+
+<!-- QR -->
+<div id="m-qr" class="modal-bg"><div class="modal-box" style="max-width:380px;text-align:center"><button onclick="clModal('m-qr')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><p style="color:#fff;font-weight:700;font-size:15px;margin-bottom:16px">Kongsi Halaman Ini</p><div id="qr-display" style="margin-bottom:16px"></div><div style="margin-bottom:12px"><input id="qr-url" class="inp" style="font-size:13px;text-align:center" placeholder="https://your-website.com" oninput="updQR()"></div><div style="display:flex;gap:8px"><button class="btn-g" style="flex:1;font-size:12px" onclick="dlQR()">💾 Simpan QR</button><button class="btn-p" style="flex:1;font-size:12px" onclick="shareQR()">🔗 Kongsi Link</button></div></div></div>
+
+<!-- UPLOAD LOGO -->
+<div id="m-logo" class="modal-bg"><div class="modal-box" style="max-width:400px;text-align:center"><button onclick="clModal('m-logo')" style="position:absolute;top:12px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:20px">✕</button><p style="color:#fff;font-weight:700;font-size:15px;margin-bottom:4px">Upload Logo Company</p><p style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:16px">Logo akan muncul di header KIRI semua PDF</p><div style="margin-bottom:16px"><div id="logo-no" style="width:112px;height:112px;margin:0 auto;border-radius:12px;border:2px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center"><span style="color:rgba(255,255,255,.25);font-size:24px">🖼️</span></div><img id="logo-prev" style="width:112px;height:112px;margin:0 auto;border-radius:12px;object-fit:contain;border:1px solid rgba(255,255,255,.1);background:#fff;padding:4px;display:none"></div><input type="file" id="logo-file" accept="image/*" style="display:none" onchange="handleLogoUpload(event)"><button class="btn-p" onclick="document.getElementById('logo-file').click()">📤 Pilih Gambar Logo</button><div id="logo-saved" style="display:none"><p style="color:#4ade80;font-size:13px;margin-top:8px">✓ Logo disimpan!</p></div></div></div>
+
+<!-- ==================== HOME ==================== -->
+<div id="v-home" class="home-bg safe-t">
+<div class="bg-dots"></div><div class="bg-glow glow-a"></div><div class="bg-glow glow-b"></div>
+<div style="position:relative;z-index:10;max-width:520px;margin:0 auto;padding:32px 20px 24px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh">
+<div style="display:flex;flex-direction:column;align-items:center;margin-bottom:24px">
+<img src="https://z-cdn-media.chatglm.cn/files/1f73ccd3-5fae-468f-aa00-c5ebb141d28b.jpeg?auth_key=1879467471-71f13b456ea74954992329cd4cf1068e-0-d92d26beaaadc6ad2a090e6824017bc5" width="288" height="144" style="border-radius:12px;box-shadow:0 4px 20px rgba(56,189,248,.25);max-width:100%;height:auto" alt="AL Nursing Logo">
+<div style="margin-top:12px;display:flex;align-items:center;gap:8px"><div class="pulse-dot"></div><span style="font-size:11px;color:#38bdf8;font-weight:500;letter-spacing:1px;text-transform:uppercase">Available 24/7</span></div>
+</div>
+<p style="color:rgba(255,255,255,.75);text-align:center;font-size:15px;font-weight:500;margin-bottom:4px">Kami Menyediakan</p>
+<p style="color:#fff;text-align:center;font-size:18px;font-weight:700;margin-bottom:20px">Perkhidmatan Ke Rumah Anda</p>
+<div class="quote-box float-anim" style="text-align:center;margin-bottom:24px"><p style="font-size:18px;font-weight:700;color:#fff;padding-top:6px">"<span class="shim">Prihatin, Mesra & Kompeten</span>"</p></div>
+<p style="color:rgba(255,255,255,.8);text-align:center;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Servis Kami</p>
+<div class="divider" style="width:50px;margin:0 auto 16px"></div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px">
+<div class="svc-card"><div class="svc-ico" style="background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.18)">💧</div><div><p style="color:#fff;font-weight:600;font-size:14px">Tukar Tiub Kencing</p><p style="color:rgba(255,255,255,.35);font-size:11px">Change Urine Catheter</p></div></div>
+<div class="svc-card"><div class="svc-ico" style="background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.18)">🍽️</div><div><p style="color:#fff;font-weight:600;font-size:14px">Tukar Tiub Makan</p><p style="color:rgba(255,255,255,.35);font-size:11px">Change Feeding Tube</p></div></div>
+<div class="svc-card"><div class="svc-ico" style="background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.18)">❤️</div><div><p style="color:#fff;font-weight:600;font-size:14px">Cuci Luka</p><p style="color:rgba(255,255,255,.35);font-size:11px">Wound Dressing</p></div></div>
+<div class="svc-card"><div class="svc-ico" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.18)">💉</div><div><p style="color:#fff;font-weight:600;font-size:14px">IV Drip</p><p style="color:rgba(255,255,255,.35);font-size:11px">Intravenous Therapy</p></div></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;flex-wrap:wrap">📍<span style="color:rgba(255,255,255,.6);font-size:14px">Cover Area: <span style="color:#38bdf8;font-weight:600">Kuala Terengganu, Kuala Nerus & Marang</span></span></div>
+<div class="divider" style="margin-bottom:16px"></div>
+<p style="color:rgba(255,255,255,.4);text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:12px">Boleh Hubungi</p>
+<a href="https://wa.me/601116513947?text=Assalamualaikum%20%26%20Salam%20Sejahtera%0Asaya%20berminat%20dengan%20perkhidmatan%20anda." target="_blank" class="wa-btn"><svg style="width:20px;height:20px;flex-shrink:0" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.497-.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>011-1651 3947</span></a>
+<p style="color:rgba(255,255,255,.25);text-align:center;font-size:10px;margin-top:8px">Tekan untuk terus ke WhatsApp</p>
+<div style="margin-top:24px;margin-bottom:16px"><div class="share-box"><p style="color:rgba(255,255,255,.5);font-size:11px;font-weight:500;margin-bottom:12px">Kongsi Kepada Kenalan</p><button onclick="shareToWhatsApp()" style="background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 15px rgba(37,211,102,.3)"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.497-.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Share via WhatsApp</button></div></div>
+<p style="color:rgba(255,255,255,.15);text-align:center;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding-bottom:16px">Professional Home Nursing Care</p>
+</div>
+</div>
+
+<!-- ==================== STAFF ==================== -->
+<div id="v-staff" class="dash safe-t" style="display:none">
+<div style="position:sticky;top:0;z-index:40;background:rgba(12,25,41,.92);border-bottom:1px solid rgba(255,255,255,.05)"><div style="max-width:512px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px"><img src="https://z-cdn-media.chatglm.cn/files/1f73ccd3-5fae-468f-aa00-c5ebb141d28b.jpeg?auth_key=1879467471-71f13b456ea74954992329cd4cf1068e-0-d92d26beaaadc6ad2a090e6824017bc5" width="28" height="28" style="border-radius:6px" alt="logo"><div><p id="s-name" style="color:#fff;font-size:14px;font-weight:600"></p><p id="s-id" style="color:rgba(255,255,255,.35);font-size:10px"></p></div></div><button onclick="doLogout()" style="background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:12px">🚪 Keluar</button></div></div>
+<div style="max-width:512px;margin:0 auto;padding:20px 16px 96px">
+<div style="display:flex;gap:8px;margin-bottom:20px"><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase;letter-spacing:1px">Total</p><p id="s-tot" style="color:#fff;font-size:20px;font-weight:700">0</p></div><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase;letter-spacing:1px">Pending</p><p id="s-pen" style="color:#facc15;font-size:20px;font-weight:700">0</p></div><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase;letter-spacing:1px">Belum Bayar</p><p id="s-rm" style="color:#38bdf8;font-size:20px;font-weight:700">RM 0</p></div></div>
+<p style="color:rgba(255,255,255,.6);font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:8px">Senarai Harga</p>
+<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+<div class="row" style="display:flex;justify-content:space-between;align-items:center"><div><p style="color:#fff;font-size:12px;font-weight:500">IV Drip</p><p style="color:rgba(255,255,255,.3);font-size:10px">RM80 + RM40/pint</p></div><p style="color:#38bdf8;font-weight:700;font-size:12px">RM80+</p></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center"><p style="color:#fff;font-size:12px;font-weight:500">Wound Dressing - Minor</p><p style="color:#38bdf8;font-weight:700;font-size:12px">RM80</p></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center"><p style="color:#fff;font-size:12px;font-weight:500">Wound Dressing - Major</p><p style="color:#38bdf8;font-weight:700;font-size:12px">RM120</p></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center"><p style="color:#fff;font-size:12px;font-weight:500">Tukar Tiub Kencing (CBD)</p><p style="color:#38bdf8;font-weight:700;font-size:12px">RM80</p></div>
+<div class="row" style="display:flex;justify-content:space-between;align-items:center"><p style="color:#fff;font-size:12px;font-weight:500">Tukar Tiub Makan (Ryle's Tube)</p><p style="color:#38bdf8;font-weight:700;font-size:12px">RM80</p></div>
+</div>
+<button onclick="openProc()" style="width:100%;padding:14px;border-radius:16px;border:2px dashed rgba(56,189,248,.25);background:none;color:#38bdf8;font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px">➕ Tambah Prosedur</button>
+<div id="s-pend-box" style="display:none;margin-bottom:16px;padding:12px;border-radius:12px;background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.15)"><p style="color:#facc15;font-size:11px;font-weight:600">⏳ Cart — Menunggu Pembayaran</p></div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p style="color:rgba(255,255,255,.6);font-size:11px;font-weight:600;text-transform:uppercase">Prosedur Saya</p><div style="display:flex;gap:6px"><button onclick="filtS('all')" class="sf" data-f="all" style="font-size:11px;padding:5px 10px;border-radius:8px;border:none;color:#38bdf8;background:rgba(56,189,248,.12);cursor:pointer">Semua</button><button onclick="filtS('pending')" class="sf" data-f="pending" style="font-size:11px;padding:5px 10px;border-radius:8px;border:none;color:rgba(255,255,255,.4);background:none;cursor:pointer">Pending</button><button onclick="filtS('paid')" class="sf" data-f="paid" style="font-size:11px;padding:5px 10px;border-radius:8px;border:none;color:rgba(255,255,255,.4);background:none;cursor:pointer">Dibayar</button></div></div>
+<div id="s-list" style="display:flex;flex-direction:column;gap:8px"></div>
+<div id="s-empty" style="display:none;text-align:center;padding:40px 0"><p style="color:rgba(255,255,255,.2);font-size:13px">Tiada prosedur</p></div>
+</div>
+</div>
+
+<!-- ==================== ADMIN ==================== -->
+<div id="v-admin" class="dash safe-t" style="display:none">
+<div style="position:sticky;top:0;z-index:40;background:rgba(12,25,41,.92);border-bottom:1px solid rgba(255,255,255,.05)">
+<div style="max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px"><img src="https://z-cdn-media.chatglm.cn/files/1f73ccd3-5fae-468f-aa00-c5ebb141d28b.jpeg?auth_key=1879467471-71f13b456ea74954992329cd4cf1068e-0-d92d26beaaadc6ad2a090e6824017bc5" width="28" height="28" style="border-radius:6px" alt="logo"><p style="color:#fff;font-size:14px;font-weight:600">Admin Panel</p></div><div style="display:flex;align-items:center;gap:12px"><button onclick="opModal('m-logo');loadLogoPrev()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:16px">🖼️</button><button onclick="opModal('m-qr');initQR()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:16px">📱</button><button onclick="doLogout()" style="background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:12px">🚪</button></div></div>
+<div style="max-width:640px;margin:0 auto;padding:0 16px 12px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch">
+<button class="tab-b on" onclick="aTab('ov',this)">Ringkasan</button><button class="tab-b" onclick="aTab('aff',this)">Affiliate</button><button class="tab-b" onclick="aTab('job',this)">Prosedur</button><button class="tab-b" onclick="aTab('pay',this)">Pembayaran</button><button class="tab-b" onclick="aTab('bil',this)">Bil Customer</button><button class="tab-b" onclick="aTab('hist',this)">Sejarah</button>
+</div></div>
+<div style="max-width:640px;margin:0 auto;padding:20px 16px 96px">
+<div id="at-ov" class="at"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px"><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase">Total Affiliate</p><p id="a-ta" style="color:#fff;font-size:20px;font-weight:700">0</p></div><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase">Total Prosedur</p><p id="a-tp" style="color:#fff;font-size:20px;font-weight:700">0</p></div><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase">Pending</p><p id="a-pen" style="color:#facc15;font-size:20px;font-weight:700">RM 0</p></div><div class="stat-c"><p style="color:rgba(255,255,255,.35);font-size:9px;text-transform:uppercase">Dibayar</p><p id="a-pad" style="color:#4ade80;font-size:20px;font-weight:700">RM 0</p></div></div><p style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:8px">Aktiviti Terkini</p><div id="a-recent" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div id="at-aff" class="at" style="display:none"><p style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:8px">Senarai Affiliate</p><div id="a-aff-list" style="display:flex;flex-direction:column;gap:8px"></div><div id="a-aff-empty" style="display:none;text-align:center;padding:40px 0"><p style="color:rgba(255,255,255,.2);font-size:13px">Tiada affiliate</p></div></div>
+<div id="at-job" class="at" style="display:none"><div style="display:flex;gap:8px;margin-bottom:12px"><select id="aj-f1" class="inp" style="padding:8px;font-size:13px;flex:1" onchange="renderJobs()"><option value="">Semua Affiliate</option></select><select id="aj-f2" class="inp" style="padding:8px;font-size:13px" onchange="renderJobs()"><option value="">Semua Status</option><option value="pending">Pending</option><option value="paid">Dibayar</option></select></div><div id="a-job-list" style="display:flex;flex-direction:column;gap:8px"></div><div id="a-job-empty" style="display:none;text-align:center;padding:40px 0"><p style="color:rgba(255,255,255,.2);font-size:13px">Tiada prosedur</p></div></div>
+<div id="at-pay" class="at" style="display:none"><div style="margin-bottom:12px"><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Pilih Affiliate</label><select id="pay-sel" class="inp" onchange="renderPay()"><option value="">Pilih...</option></select></div><div id="pay-det" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:rgba(255,255,255,.5);font-size:12px">Pending:</span><span id="pay-cnt" style="color:#fff;font-size:12px;font-weight:600">0</span></div><div id="pay-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:208px;overflow-y:auto;-webkit-overflow-scrolling:touch"></div><div style="display:flex;justify-content:space-between;padding:12px;border-radius:12px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);margin-bottom:16px"><span style="color:#fff;font-weight:600;font-size:14px">Jumlah</span><span id="pay-tot" style="color:#38bdf8;font-weight:700;font-size:18px">RM 0</span></div><button class="btn-ok" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;padding:12px" onclick="doPay()">✅ Settle & Generate Invoice</button></div><div id="pay-none" style="display:none;text-align:center;padding:32px 0"><p style="color:rgba(255,255,255,.2);font-size:13px">Tiada pending</p></div></div>
+<div id="at-bil" class="at" style="display:none"><button onclick="opModal('m-bill');resetBill()" style="width:100%;padding:14px;border-radius:16px;border:2px dashed rgba(56,189,248,.25);background:none;color:#38bdf8;font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">➕ Jana Bil Customer Baharu</button></div>
+<div id="at-hist" class="at" style="display:none"><div style="display:flex;gap:8px;margin-bottom:16px"><button class="sub-tab on" onclick="histFil('all',this)">Semua</button><button class="sub-tab" onclick="histFil('aff',this)">Affiliate</button><button class="sub-tab" onclick="histFil('cust',this)">Customer</button></div><div style="display:flex;gap:8px;margin-bottom:16px"><input id="hist-search" class="inp" style="padding:8px;font-size:13px" placeholder="Cari nama..." oninput="renderHist()"><input id="hist-month" type="month" class="inp" style="padding:8px;font-size:13px;flex:1" onchange="renderHist()"></div><p style="color:rgba(255,255,255,.5);font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:8px">Sejarah (<span id="hist-count">0</span>)</p><div id="hist-list" style="display:flex;flex-direction:column;gap:8px"></div><div id="hist-empty" style="display:none;text-align:center;padding:40px 0"><p style="color:rgba(255,255,255,.2);font-size:13px">Tiada rekod</p></div></div>
+</div>
+</div>
+
+<script>
+/* jspdf error handler */
+document.getElementById('jspdf-s').addEventListener('error', function() {
+    document.getElementById('jspdf-err').style.display = 'block';
+    document.getElementById('jspdf-err').textContent = 'PDF library gagal dimuat! Semak internet & refresh.';
+});
+
+/* ===== GLOBALS ===== */
+var LOGO_URL = 'https://z-cdn-media.chatglm.cn/files/1f73ccd3-5fae-468f-aa00-c5ebb141d28b.jpeg?auth_key=1879467471-71f13b456ea74954992329cd4cf1068e-0-d92d26beaaadc6ad2a090e6824017bc5';
+var pdfLogoB64 = null;
+var defaultLogoB64 = null;
+var SHARE_URL = '';
+var SVC = {
+    iv: {n:'IV Drip', b:80, e:40},
+    wm: {n:'Wound Dressing - Minor', b:80},
+    wj: {n:'Wound Dressing - Major', b:120},
+    cbd: {n:'Tukar Tiub Kencing (CBD)', b:80},
+    ryle: {n:"Tukar Tiub Makan (Ryle's Tube)", b:80},
+    other: {n:'Others', b:0}
+};
+var FILE_FIELD_MAP = {
+    'ic-f-cam':'ic-f', 'ic-f-gal':'ic-f',
+    'ic-b-cam':'ic-b', 'ic-b-gal':'ic-b',
+    'selfie-cam':'selfie', 'selfie-gal':'selfie'
+};
+var DB = ld('aln_db', {staffs:[], procs:[], pays:[], history:[]});
+var cur = null;
+var sFilt = 'all';
+var curInv = null;
+var billRC = 0;
+var hFil = 'all';
+
+/* ===== UTILS ===== */
+function ld(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } }
+function sv(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+function save() { sv('aln_db', DB); }
+function today() { return new Date().toISOString().split('T')[0]; }
+function now() { return new Date().toTimeString().slice(0,5); }
+
+function toast(msg, type) {
+    type = type || 'inf';
+    var colors = {ok:'rgba(34,197,94,.95)', err:'rgba(239,68,68,.95)', inf:'rgba(56,189,248,.95)'};
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:999999;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:500;color:#fff;background:' + colors[type] + ';max-width:320px;word-wrap:break-word;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function() {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity .3s';
+        setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+    }, 3500);
+}
+
+/* ===== VIEW CONTROL ===== */
+function showV(id) {
+    var views = ['v-home','v-staff','v-admin'];
+    for (var i = 0; i < views.length; i++) {
+        document.getElementById(views[i]).style.display = 'none';
+    }
+    document.getElementById(id).style.display = '';
+    var btn = document.getElementById('login-btn-top');
+    btn.style.display = (id === 'v-home') ? 'flex' : 'none';
+}
+
+function opModal(id) {
+    document.getElementById(id).style.display = 'flex';
+    try { lucide.createIcons(); } catch(e) {}
+}
+
+function clModal(id) {
+    document.getElementById(id).style.display = 'none';
+}
+
+/* ===== IMAGE VIEWER ===== */
+var viewerSrc = '';
+function openImgViewer(src) {
+    viewerSrc = src;
+    document.getElementById('img-viewer-src').src = src;
+    document.getElementById('img-viewer').style.display = 'flex';
+}
+function dlViewerImg() {
+    if (!viewerSrc) return;
+    var a = document.createElement('a');
+    a.href = viewerSrc;
+    a.download = 'AL_Nursing_' + Date.now() + '.jpg';
+    a.target = '_blank';
+    a.click();
+    toast('Gambar dimuat turun!', 'ok');
+}
+
+/* ===== FILE INPUT - CLONE FIX ===== */
+function resetFileInput(id) {
+    var old = document.getElementById(id);
+    if (!old) return;
+    var clone = old.cloneNode(false);
+    clone.value = '';
+    old.parentNode.replaceChild(clone, old);
+}
+
+function trigFile(inputId) {
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    if (input.value) {
+        resetFileInput(inputId);
+        input = document.getElementById(inputId);
+    }
+    input.click();
+}
+
+/* Event delegation for all photo file inputs */
+document.addEventListener('change', function(e) {
+    if (e.target.tagName === 'INPUT' && e.target.type === 'file' && e.target.id) {
+        var field = FILE_FIELD_MAP[e.target.id];
+        if (field) {
+            var file = e.target.files[0];
+            if (!file) return;
+            var inputId = e.target.id;
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                setPhotoData(field, ev.target.result);
+                resetFileInput(inputId);
+            };
+            reader.onerror = function() {
+                toast('Gagal baca gambar. Cuba lagi.', 'err');
+                resetFileInput(inputId);
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+});
+
+function setPhotoData(field, dataUrl) {
+    document.getElementById('r-' + field).value = dataUrl;
+    var box = document.getElementById(field + '-box');
+    box.classList.add('has-img');
+    var oldImg = box.querySelector('img');
+    if (oldImg) oldImg.remove();
+    var label = box.querySelector('.photo-label');
+    if (label) label.style.display = 'none';
+    var img = document.createElement('img');
+    img.src = dataUrl;
+    box.appendChild(img);
+    document.getElementById(field + '-rm').style.display = '';
+    toast('Gambar dimuatkan!', 'ok');
+}
+
+function rmPhoto(field) {
+    document.getElementById('r-' + field).value = '';
+    var box = document.getElementById(field + '-box');
+    box.classList.remove('has-img');
+    var img = box.querySelector('img');
+    if (img) img.remove();
+    var label = box.querySelector('.photo-label');
+    if (label) label.style.display = '';
+    document.getElementById(field + '-rm').style.display = 'none';
+    resetFileInput(field + '-cam');
+    resetFileInput(field + '-gal');
+}
+
+/* ===== LOGO ===== */
+function preloadPdfLogo() {
+    var img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = function() {
+        try {
+            var c = document.createElement('canvas');
+            var w = img.naturalWidth || 400, h = img.naturalHeight || 200;
+            if (w > 600) { var r = 600/w; w = 600; h = Math.round(h*r); }
+            if (h > 300) { var r2 = 300/h; h = 300; w = Math.round(w*r2); }
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            pdfLogoB64 = c.toDataURL('image/jpeg', 0.85);
+        } catch(e) { pdfLogoB64 = null; }
+    };
+    img.onerror = function() { pdfLogoB64 = null; };
+    img.src = LOGO_URL;
+}
+
+function drawLogo(cv, w, h) {
+    var c = cv.getContext('2d'); cv.width = w; cv.height = h;
+    c.fillStyle = '#fff'; c.fillRect(0,0,w,h);
+    var s = w/400;
+    c.fillStyle = 'rgba(14,165,233,0.65)'; c.fillRect(25*s,85*s,50*s,42*s);
+    c.beginPath(); c.moveTo(50*s,58*s); c.lineTo(18*s,85*s); c.lineTo(82*s,85*s); c.closePath(); c.fillStyle = 'rgba(14,165,233,0.8)'; c.fill();
+    c.fillStyle = '#fff'; c.fillRect(37*s,100*s,10*s,27*s); c.fillStyle = '#475569'; c.fillRect(30*s,72*s,6*s,13*s);
+    c.fillStyle = 'rgba(14,165,233,0.75)'; c.fillRect(145*s,75*s,110*s,52*s);
+    c.beginPath(); c.moveTo(200*s,38*s); c.lineTo(132*s,75*s); c.lineTo(268*s,75*s); c.closePath(); c.fillStyle = '#0ea5e9'; c.fill();
+    c.fillStyle = '#fff'; c.fillRect(182*s,95*s,22*s,32*s); c.fillStyle = '#475569'; c.fillRect(150*s,55*s,8*s,20*s);
+    c.fillStyle = 'rgba(14,165,233,0.65)'; c.fillRect(325*s,85*s,50*s,42*s);
+    c.beginPath(); c.moveTo(350*s,58*s); c.lineTo(318*s,85*s); c.lineTo(382*s,85*s); c.closePath(); c.fillStyle = 'rgba(14,165,233,0.8)'; c.fill();
+    c.fillStyle = '#fff'; c.fillRect(337*s,100*s,10*s,27*s); c.fillStyle = '#475569'; c.fillRect(330*s,72*s,6*s,13*s);
+    c.fillStyle = '#0ea5e9'; c.font = 'bold '+Math.round(30*s)+'px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AL',200*s,148*s);
+    c.fillStyle = '#dc2626'; c.font = 'bold '+Math.round(11*s)+'px Arial'; c.fillText('Nursing Home Procedure',200*s,168*s);
+    c.fillStyle = '#374151'; c.font = 'bold '+Math.round(9*s)+'px Arial'; c.fillText('KUALA TERENGGANU',200*s,183*s);
+}
+
+function initDefaultLogo() {
+    try { var c = document.createElement('canvas'); drawLogo(c,400,200); defaultLogoB64 = c.toDataURL('image/jpeg',0.85); } catch(e) { defaultLogoB64 = null; }
+}
+
+function getLogoB64() {
+    return localStorage.getItem('aln_logo_b64') || pdfLogoB64 || defaultLogoB64 || null;
+}
+
+function handleLogoUpload(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(ev) {
+        localStorage.setItem('aln_logo_b64', ev.target.result);
+        document.getElementById('logo-prev').src = ev.target.result;
+        document.getElementById('logo-prev').style.display = 'block';
+        document.getElementById('logo-no').style.display = 'none';
+        document.getElementById('logo-saved').style.display = 'block';
+        toast('Logo disimpan!', 'ok');
+    };
+    fr.readAsDataURL(f);
+}
+
+function loadLogoPrev() {
+    var b = localStorage.getItem('aln_logo_b64');
+    if (b) {
+        document.getElementById('logo-prev').src = b;
+        document.getElementById('logo-prev').style.display = 'block';
+        document.getElementById('logo-no').style.display = 'none';
+        document.getElementById('logo-saved').style.display = 'block';
+    } else {
+        document.getElementById('logo-prev').style.display = 'none';
+        document.getElementById('logo-no').style.display = 'flex';
+        document.getElementById('logo-saved').style.display = 'none';
+    }
+}
+
+/* ===== SHARE / QR ===== */
+function getValidURL() {
+    var u = location.href;
+    if (u.indexOf('http://') !== 0 && u.indexOf('https://') !== 0) return '';
+    return u.split('?')[0].split('#')[0];
+}
+
+function shareToWhatsApp() {
+    var text = 'Assalamualaikum! Saya nak kongsi perkhidmatan nursing ke rumah.\n\nAL Nursing Home Procedure\nKuala Terengganu\n\nServis: Tukar Tiub Kencing, Tukar Tiub Makan, Cuci Luka, IV Drip\n\nCover area: KT, Kuala Nerus & Marang\n\nBoleh hubungi: 011-1651 3947';
+    var url = getValidURL();
+    if (url) text += '\n\n' + url;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+function qrSrc(u, sz) {
+    if (!u) return '';
+    return 'https://api.qrserver.com/v1/create-qr-code/?size=' + sz + 'x' + sz + '&data=' + encodeURIComponent(u) + '&color=0ea5e9&bgcolor=0a0f1a';
+}
+
+function initQR() {
+    var u = getValidURL(); SHARE_URL = u || '';
+    document.getElementById('qr-url').value = u || 'https://your-website.com';
+    var display = document.getElementById('qr-display');
+    if (u) {
+        display.innerHTML = '<div style="background:#fff;border-radius:16px;padding:16px;display:inline-block"><img src="' + qrSrc(u,250) + '" alt="QR" style="width:208px;height:208px;image-rendering:pixelated"></div>';
+    } else {
+        display.innerHTML = '<div style="background:rgba(255,255,255,.05);border-radius:16px;padding:24px;border:1px dashed rgba(255,255,255,.15)"><p style="color:rgba(255,255,255,.4);font-size:13px;margin-bottom:12px">QR Code hanya tersedia bila halaman di-host di web</p><p style="color:rgba(255,255,255,.25);font-size:11px">Guna butang Kongsi Link di bawah</p></div>';
+    }
+}
+
+function updQR() {
+    var u = document.getElementById('qr-url').value.trim();
+    var display = document.getElementById('qr-display');
+    if (u) display.innerHTML = '<div style="background:#fff;border-radius:16px;padding:16px;display:inline-block"><img src="' + qrSrc(u,250) + '" alt="QR" style="width:208px;height:208px;image-rendering:pixelated"></div>';
+}
+
+function dlQR() {
+    var u = document.getElementById('qr-url').value.trim();
+    if (!u) return toast('Masukkan URL', 'err');
+    var a = document.createElement('a');
+    a.href = qrSrc(u,300); a.download = 'AL-Nursing-QR.png'; a.target = '_blank'; a.click();
+    toast('QR disimpan!', 'ok');
+}
+
+function shareQR() {
+    var u = document.getElementById('qr-url').value.trim() || getValidURL() || '';
+    if (!u) { toast('Tiada URL untuk dikongsi', 'err'); return; }
+    var text = 'Saya nak kongsi perkhidmatan AL Nursing Home Procedure:\n' + u;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ===== AUTH ===== */
+function doLogin() {
+    var nick = document.getElementById('l-nick').value.trim();
+    var num = document.getElementById('l-num').value.trim();
+    if (!nick || !num) return toast('Isi nickname dan affiliate number', 'err');
+    if (nick.toLowerCase() === 'admin' && num === '7688') {
+        clModal('m-login');
+        cur = {type: 'admin'};
+        showV('v-admin');
+        renderAdmin();
+        toast('Selamat datang, Admin', 'ok');
+        return;
+    }
+    var s = DB.staffs.find(function(x) {
+        return x.nick.toLowerCase() === nick.toLowerCase() && x.id === num;
+    });
+    if (!s) return toast('Nickname atau number tidak sah', 'err');
+    clModal('m-login');
+    cur = {type: 'staff', data: s};
+    showV('v-staff');
+    renderStaff();
+    toast('Selamat kembali, ' + s.nick + '!', 'ok');
+}
+
+function doLogout() {
+    cur = null;
+    showV('v-home');
+    toast('Log keluar', 'inf');
+}
+
+/* ===== REGISTER ===== */
+function doReg() {
+    var name = document.getElementById('r-name').value.trim();
+    var ic = document.getElementById('r-ic').value.trim();
+    var addr = document.getElementById('r-addr').value.trim();
+    var nick = document.getElementById('r-nick').value.trim();
+    var icf = document.getElementById('r-icf').value;
+    var icb = document.getElementById('r-icb').value;
+    var selfie = document.getElementById('r-selfie').value;
+    if (!name || !ic || !addr || !nick) return toast('Sila isi semua maklumat', 'err');
+    if (!icf || !icb || !selfie) return toast('Gambar IC depan, IC belakang & Selfie wajib diisi!', 'err');
+    if (DB.staffs.find(function(s) { return s.nick.toLowerCase() === nick.toLowerCase(); })) return toast('Nickname sudah digunakan', 'err');
+    if (DB.staffs.find(function(s) { return s.ic === ic; })) return toast('IC sudah berdaftar', 'err');
+    document.getElementById('cfm-msg').textContent = 'Saya declare bahawa semua maklumat dan gambar yang diisi adalah benar.';
+    document.getElementById('cfm-yes').onclick = function() {
+        clModal('m-cfm');
+        var mx = 0;
+        DB.staffs.forEach(function(s) { var n = parseInt(s.id); if (n > mx) mx = n; });
+        var nid = String(mx + 1).padStart(3, '0');
+        DB.staffs.push({
+            id: nid, name: name, ic: ic, addr: addr, nick: nick,
+            selfie: selfie, icFront: icf, icBack: icb, regAt: new Date().toISOString()
+        });
+        save();
+        var fields = ['r-name', 'r-ic', 'r-addr', 'r-nick', 'r-icf', 'r-icb', 'r-selfie'];
+        for (var i = 0; i < fields.length; i++) document.getElementById(fields[i]).value = '';
+        ['ic-f', 'ic-b', 'selfie'].forEach(function(f) { rmPhoto(f); });
+        document.getElementById('new-id').textContent = nid;
+        opModal('m-id');
+    };
+    opModal('m-cfm');
+}
+
+/* ===== STAFF ===== */
+function renderStaff() {
+    var s = cur.data;
+    document.getElementById('s-name').textContent = s.nick;
+    document.getElementById('s-id').textContent = 'Affiliate #: ' + s.id;
+    var my = DB.procs.filter(function(p) { return p.sid === s.id; });
+    var pend = my.filter(function(p) { return p.st === 'pending'; });
+    var pendRM = pend.reduce(function(a, p) { return a + p.rate; }, 0);
+    document.getElementById('s-tot').textContent = my.length;
+    document.getElementById('s-pen').textContent = pend.length;
+    document.getElementById('s-rm').textContent = 'RM ' + pendRM;
+    document.getElementById('s-pend-box').style.display = pend.length ? '' : 'none';
+    var f = my;
+    if (sFilt === 'pending') f = pend;
+    if (sFilt === 'paid') f = my.filter(function(p) { return p.st === 'paid'; });
+    f.sort(function(a, b) { return new Date(b.at) - new Date(a.at); });
+    var list = document.getElementById('s-list');
+    var emp = document.getElementById('s-empty');
+    if (!f.length) { list.innerHTML = ''; emp.style.display = ''; return; }
+    emp.style.display = 'none';
+    list.innerHTML = f.map(function(p) {
+        return '<div class="row"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div><p style="color:#fff;font-size:13px;font-weight:600">' + (SVC[p.svc] ? SVC[p.svc].n : p.svc) + '</p><p style="color:rgba(255,255,255,.35);font-size:11px">' + p.cust + '</p></div><div style="text-align:right"><p style="color:#38bdf8;font-weight:700;font-size:13px">RM ' + p.rate + '</p><span class="badge ' + (p.st === 'paid' ? 'b-paid' : 'b-pend') + '" style="margin-top:4px">' + (p.st === 'paid' ? 'Dibayar' : 'Pending') + '</span></div></div><p style="color:rgba(255,255,255,.25);font-size:11px">' + p.date + ' ' + p.time + (p.det ? ' - ' + p.det : '') + '</p></div>';
+    }).join('');
+}
+
+function filtS(f) {
+    sFilt = f;
+    var btns = document.querySelectorAll('.sf');
+    for (var i = 0; i < btns.length; i++) {
+        var a = btns[i].dataset.f === f;
+        btns[i].style.background = a ? 'rgba(56,189,248,.12)' : 'none';
+        btns[i].style.color = a ? '#38bdf8' : 'rgba(255,255,255,.4)';
+    }
+    renderStaff();
+}
+
+/* ===== PROCEDURE ===== */
+function openProc() {
+    document.getElementById('p-svc').value = '';
+    document.getElementById('p-extra').innerHTML = '';
+    document.getElementById('p-extra').style.display = 'none';
+    document.getElementById('p-rate-box').style.display = 'none';
+    document.getElementById('p-cust').value = '';
+    document.getElementById('p-date').value = today();
+    document.getElementById('p-time').value = now();
+    opModal('m-proc');
+}
+
+function onSvcChange() {
+    var s = document.getElementById('p-svc').value;
+    var e = document.getElementById('p-extra');
+    var r = document.getElementById('p-rate-box');
+    if (!s) { e.style.display = 'none'; r.style.display = 'none'; return; }
+    if (s === 'iv') {
+        e.innerHTML = '<label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Bilangan Pint</label><input type="number" id="p-pint" class="inp" value="1" min="1" oninput="calcRate()">';
+        e.style.display = '';
+    } else if (s === 'other') {
+        e.innerHTML = '<label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px">Keterangan</label><input id="p-odet" class="inp" placeholder="Keterangan"><label style="color:rgba(255,255,255,.5);font-size:12px;display:block;margin-bottom:4px;margin-top:8px">Harga (RM)</label><input type="number" id="p-orm" class="inp" placeholder="0" oninput="calcRate()">';
+        e.style.display = '';
+    } else { e.style.display = 'none'; }
+    calcRate();
+}
+
+function calcRate() {
+    var s = document.getElementById('p-svc').value;
+    if (!s) return;
+    var rate = 0;
+    if (s === 'iv') { var p = parseInt(document.getElementById('p-pint').value) || 1; rate = 80 + (p - 1) * 40; }
+    else if (s === 'other') { rate = parseFloat(document.getElementById('p-orm').value) || 0; }
+    else { rate = SVC[s].b; }
+    document.getElementById('p-rate').textContent = 'RM ' + rate;
+    document.getElementById('p-rate-box').style.display = '';
+}
+
+function addProc() {
+    var s = document.getElementById('p-svc').value;
+    var cust = document.getElementById('p-cust').value.trim();
+    var d = document.getElementById('p-date').value;
+    var t = document.getElementById('p-time').value;
+    if (!s) return toast('Pilih servis', 'err');
+    if (!cust) return toast('Masukkan nama customer', 'err');
+    if (!d || !t) return toast('Masukkan tarikh & masa', 'err');
+    var rate = 0, det = '';
+    if (s === 'iv') { var p = parseInt(document.getElementById('p-pint').value) || 1; rate = 80 + (p - 1) * 40; det = p + ' pint'; }
+    else if (s === 'other') { rate = parseFloat(document.getElementById('p-orm').value) || 0; det = document.getElementById('p-odet').value || ''; if (rate <= 0) return toast('Masukkan harga', 'err'); }
+    else { rate = SVC[s].b; }
+    DB.procs.push({ id: 'P' + Date.now(), sid: cur.data.id, snick: cur.data.nick, svc: s, det: det, cust: cust, date: d, time: t, rate: rate, st: 'pending', at: new Date().toISOString() });
+    save(); clModal('m-proc'); renderStaff(); toast('Ditambah ke cart!', 'ok');
+}
+
+/* ===== ADMIN ===== */
+function renderAdmin() {
+    var tp = DB.procs.length;
+    var pen = DB.procs.filter(function(p) { return p.st === 'pending'; }).reduce(function(a, p) { return a + p.rate; }, 0);
+    var pad = DB.procs.filter(function(p) { return p.st === 'paid'; }).reduce(function(a, p) { return a + p.rate; }, 0);
+    document.getElementById('a-ta').textContent = DB.staffs.length;
+    document.getElementById('a-tp').textContent = tp;
+    document.getElementById('a-pen').textContent = 'RM ' + pen;
+    document.getElementById('a-pad').textContent = 'RM ' + pad;
+    var rc = [].concat(DB.procs).sort(function(a, b) { return new Date(b.at) - new Date(a.at); }).slice(0, 5);
+    document.getElementById('a-recent').innerHTML = rc.length ? rc.map(function(p) {
+        return '<div class="row" style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:10px;font-weight:700;flex-shrink:0">' + p.snick + '</div><div style="flex:1;min-width:0"><p style="color:#fff;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (SVC[p.svc] ? SVC[p.svc].n : p.svc) + ' — ' + p.cust + '</p><p style="color:rgba(255,255,255,.25);font-size:10px">' + p.date + '</p></div><div style="text-align:right;flex-shrink:0"><p style="color:#38bdf8;font-size:12px;font-weight:600">RM' + p.rate + '</p><span class="badge ' + (p.st === 'paid' ? 'b-paid' : 'b-pend') + '" style="font-size:9px">' + p.st + '</span></div></div>';
+    }).join('') : '<p style="color:rgba(255,255,255,.2);font-size:13px;text-align:center;padding:32px 0">Tiada aktiviti</p>';
+    renderAffs(); renderJobs(); renderPaySel(); renderHist();
+    try { lucide.createIcons(); } catch(e) {}
+}
+
+function aTab(t, btn) {
+    var tabs = document.querySelectorAll('.at');
+    for (var i = 0; i < tabs.length; i++) tabs[i].style.display = 'none';
+    document.getElementById('at-' + t).style.display = '';
+    var btns = btn.parentElement.querySelectorAll('.tab-b');
+    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('on');
+    btn.classList.add('on');
+    if (t === 'pay') renderPaySel();
+    if (t === 'job') renderJobs();
+    if (t === 'hist') renderHist();
+    try { lucide.createIcons(); } catch(e) {}
+}
+
+function renderAffs() {
+    var list = document.getElementById('a-aff-list');
+    var emp = document.getElementById('a-aff-empty');
+    if (!DB.staffs.length) { list.innerHTML = ''; emp.style.display = ''; return; }
+    emp.style.display = 'none';
+    list.innerHTML = DB.staffs.map(function(s) {
+        var sp = DB.procs.filter(function(p) { return p.sid === s.id; });
+        var pn = sp.filter(function(p) { return p.st === 'pending'; });
+        var pd = sp.filter(function(p) { return p.st === 'paid'; });
+        return '<div class="row" style="cursor:pointer" onclick="viewAff(\'' + s.id + '\')"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="' + s.selfie + '" style="width:56px;height:56px;border-radius:14px;object-fit:cover;border:1px solid rgba(255,255,255,.1)"><div style="flex:1;min-width:0"><p style="color:#fff;font-size:13px;font-weight:600">' + s.name + '</p><p style="color:rgba(255,255,255,.35);font-size:11px">' + s.nick + ' #' + s.id + '</p></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center"><div style="background:rgba(255,255,255,.05);border-radius:8px;padding:6px"><p style="color:#fff;font-size:12px;font-weight:700">' + sp.length + '</p><p style="color:rgba(255,255,255,.25);font-size:9px">Total</p></div><div style="background:rgba(234,179,8,.1);border-radius:8px;padding:6px"><p style="color:#facc15;font-size:12px;font-weight:700">' + pn.length + '</p><p style="color:rgba(255,255,255,.25);font-size:9px">Pending</p></div><div style="background:rgba(34,197,94,.1);border-radius:8px;padding:6px"><p style="color:#4ade80;font-size:12px;font-weight:700">' + pd.length + '</p><p style="color:rgba(255,255,255,.25);font-size:9px">Paid</p></div></div></div><p style="color:rgba(56,189,248,.4);font-size:11px;margin-top:8px">Klik untuk lihat gambar</p></div>';
+    }).join('');
+}
+
+function viewAff(sid) {
+    var s = DB.staffs.find(function(x) { return x.id === sid; });
+    if (!s) return toast('Affiliate tidak dijumpai', 'err');
+    document.getElementById('av-name').textContent = s.name;
+    document.getElementById('av-id').textContent = '#' + s.id;
+    document.getElementById('av-addr').textContent = s.addr;
+    document.getElementById('av-ic').textContent = s.ic;
+    document.getElementById('av-nick').textContent = s.nick;
+    var sf = s.selfie || '';
+    document.getElementById('av-selfie').src = sf;
+    document.getElementById('av-selfie').style.display = sf ? 'block' : 'none';
+    document.getElementById('av-no-selfie').style.display = sf ? 'none' : 'flex';
+    var bf = s.icFront || '', bb = s.icBack || '';
+    document.getElementById('av-ic-f').src = bf;
+    document.getElementById('av-ic-f-wrap').style.display = bf ? 'block' : 'none';
+    document.getElementById('av-ic-b').src = bb;
+    document.getElementById('av-ic-b-wrap').style.display = bb ? 'block' : 'none';
+    document.getElementById('av-no-ic').style.display = (bf || bb) ? 'none' : 'block';
+    opModal('m-view-aff');
+}
+
+function renderJobs() {
+    var f1 = document.getElementById('aj-f1').value;
+    var f2 = document.getElementById('aj-f2').value;
+    var sel = document.getElementById('aj-f1');
+    if (sel.options.length <= 1) {
+        DB.staffs.forEach(function(s) {
+            var o = document.createElement('option'); o.value = s.id; o.textContent = s.nick + ' #' + s.id; sel.appendChild(o);
+        });
+    }
+    var list = DB.procs.slice();
+    if (f1) list = list.filter(function(p) { return p.sid === f1; });
+    if (f2) list = list.filter(function(p) { return p.st === f2; });
+    list.sort(function(a, b) { return new Date(b.at) - new Date(a.at); });
+    var el = document.getElementById('a-job-list');
+    var emp = document.getElementById('a-job-empty');
+    if (!list.length) { el.innerHTML = ''; emp.style.display = ''; return; }
+    emp.style.display = 'none';
+    el.innerHTML = list.map(function(p) {
+        return '<div class="row"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px"><div><p style="color:#fff;font-size:12px;font-weight:600">' + (SVC[p.svc] ? SVC[p.svc].n : p.svc) + (p.det ? ' (' + p.det + ')' : '') + '</p><p style="color:rgba(255,255,255,.3);font-size:10px">' + p.snick + ' → ' + p.cust + '</p></div><div style="text-align:right"><p style="color:#38bdf8;font-weight:700;font-size:12px">RM ' + p.rate + '</p><span class="badge ' + (p.st === 'paid' ? 'b-paid' : 'b-pend') + '">' + p.st + '</span></div></div><p style="color:rgba(255,255,255,.2);font-size:10px">' + p.date + ' ' + p.time + '</p></div>';
+    }).join('');
+}
+
+function renderPaySel() {
+    var sel = document.getElementById('pay-sel');
+    sel.innerHTML = '<option value="">Pilih...</option>';
+    DB.staffs.forEach(function(s) {
+        var o = document.createElement('option'); o.value = s.id; o.textContent = s.nick + ' #' + s.id; sel.appendChild(o);
+    });
+    renderPay();
+}
+
+function renderPay() {
+    var sid = document.getElementById('pay-sel').value;
+    var det = document.getElementById('pay-det');
+    var none = document.getElementById('pay-none');
+    if (!sid) { det.style.display = 'none'; none.style.display = 'none'; return; }
+    var pend = DB.procs.filter(function(p) { return p.sid === sid && p.st === 'pending'; });
+    if (!pend.length) { det.style.display = 'none'; none.style.display = ''; return; }
+    none.style.display = 'none'; det.style.display = '';
+    document.getElementById('pay-cnt').textContent = pend.length;
+    var tot = pend.reduce(function(a, p) { return a + p.rate; }, 0);
+    document.getElementById('pay-tot').textContent = 'RM ' + tot;
+    document.getElementById('pay-list').innerHTML = pend.map(function(p) {
+        return '<div class="row" style="display:flex;justify-content:space-between;align-items:center"><div><p style="color:#fff;font-size:12px;font-weight:500">' + (SVC[p.svc] ? SVC[p.svc].n : p.svc) + '</p><p style="color:rgba(255,255,255,.3);font-size:10px">' + p.cust + ' — ' + p.date + '</p></div><p style="color:#38bdf8;font-weight:700;font-size:12px">RM ' + p.rate + '</p></div>';
+    }).join('');
+}
+
+function doPay() {
+    var sid = document.getElementById('pay-sel').value;
+    if (!sid) return toast('Pilih affiliate', 'err');
+    var s = DB.staffs.find(function(x) { return x.id === sid; });
+    if (!s) return toast('Affiliate tidak dijumpai', 'err');
+    var pend = DB.procs.filter(function(p) { return p.sid === sid && p.st === 'pending'; });
+    if (!pend.length) return toast('Tiada pending', 'err');
+    var tot = pend.reduce(function(a, p) { return a + p.rate; }, 0);
+    var invId = 'INV' + Date.now();
+    pend.forEach(function(p) { p.st = 'paid'; });
+    var rec = {
+        type: 'aff', id: invId, target: s.name, sid: s.id, snick: s.nick, sname: s.name,
+        date: new Date().toISOString(), total: tot,
+        procs: pend.map(function(p) { return {svc: p.svc, det: p.det, cust: p.cust, date: p.date, rate: p.rate}; })
+    };
+    DB.history.push(rec);
+    DB.pays.push({id: invId, sid: s.id, total: tot, at: new Date().toISOString()});
+    save(); curInv = rec; renderInvHTML(); opModal('m-inv'); renderAdmin();
+    toast('Pembayaran settled!', 'ok');
+}
+
+/* ===== HISTORY ===== */
+function histFil(t, btn) {
+    hFil = t;
+    var btns = document.querySelectorAll('.sub-tab');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    btn.classList.add('on');
+    renderHist();
+}
+
+function renderHist() {
+    var search = (document.getElementById('hist-search').value || '').trim().toLowerCase();
+    var monthVal = document.getElementById('hist-month').value;
+    var list = DB.history.slice().reverse();
+    if (hFil !== 'all') list = list.filter(function(h) { return h.type === hFil; });
+    if (search) list = list.filter(function(h) { return (h.target || '').toLowerCase().indexOf(search) !== -1; });
+    if (monthVal) list = list.filter(function(h) { return h.date.startsWith(monthVal); });
+    document.getElementById('hist-count').textContent = list.length;
+    var el = document.getElementById('hist-list');
+    var emp = document.getElementById('hist-empty');
+    if (!list.length) { el.innerHTML = ''; emp.style.display = ''; return; }
+    emp.style.display = 'none';
+    el.innerHTML = list.map(function(h) {
+        var d = new Date(h.date);
+        var ds = d.toLocaleDateString('ms-MY', {day:'2-digit',month:'long',year:'numeric'});
+        var bc = h.type === 'aff' ? 'b-aff' : 'b-cust';
+        var tl = h.type === 'aff' ? 'INVOICE AFFILIATE' : 'BIL PELANGGAN';
+        var ps = h.type === 'aff' ? h.procs.map(function(p) { return SVC[p.svc] ? SVC[p.svc].n : p.svc; }).join(', ') : (h.items || []).map(function(i) { return i.name; }).join(', ');
+        return '<div class="row"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><span class="badge ' + bc + '" style="margin-bottom:4px">' + tl + '</span><p style="color:#fff;font-size:13px;font-weight:600">' + h.target + '</p><p style="color:rgba(255,255,255,.3);font-size:11px">' + ds + '</p></div><div style="text-align:right"><p style="color:#38bdf8;font-weight:700;font-size:15px">RM ' + h.total + '</p></div></div><div style="color:rgba(255,255,255,.25);font-size:11px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + ps + '</div><button class="btn-g" style="width:100%;font-size:12px;padding:10px" onclick="redownload(\'' + h.id + '\')">Muat Turun Semula</button></div>';
+    }).join('');
+}
+
+function redownload(hid) {
+    var h = DB.history.find(function(x) { return x.id === hid; });
+    if (!h) return toast('Rekod tidak dijumpai', 'err');
+    if (h.type === 'aff') { curInv = h; renderInvHTML(); opModal('m-inv'); }
+    else if (h.type === 'cust') { buildBillPDF(h); }
+}
+
+/* ===== INVOICE HTML ===== */
+function renderInvHTML() {
+    if (!curInv) return;
+    var d = curInv;
+    var pd = new Date(d.at).toLocaleDateString('ms-MY', {day:'2-digit',month:'long',year:'numeric'});
+    var ls = getLogoB64() || '';
+    var lh = ls ? '<img src="' + ls + '" style="width:52px;height:52px;border-radius:8px;object-fit:contain;border:1px solid #e2e8f0;flex-shrink:0;background:#fff">' : '<div style="width:52px;height:52px;border-radius:8px;background:#0ea5e9;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0">AL</div>';
+    document.getElementById('inv-html').innerHTML = '<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid #0ea5e9">' + lh + '<div><h2 style="font-size:14px;font-weight:800;color:#0a0f1a;margin:0 0 2px">AL Nursing Home Procedure</h2><p style="font-size:10px;color:#64748b;margin:0 0 2px">Kuala Terengganu</p><p style="font-size:9px;color:#94a3b8;margin:0;font-style:italic">"Prihatin, Mesra & Kompeten"</p></div></div><div style="margin-bottom:10px"><p style="font-size:11px;font-weight:700;color:#0ea5e9;margin:0 0 6px">INVOICE PEMBAYARAN AFFILIATE</p><div style="display:flex;justify-content:space-between;font-size:10px;color:#444"><div><b>Nama:</b> ' + d.sname + '<br><b>Nick:</b> ' + d.snick + '<br><b>Affiliate#:</b> ' + d.sid + '</div><div style="text-align:right"><b>Tarikh:</b> ' + pd + '<br><b>Invoice:</b> ' + d.id + '</div></div></div><table style="width:100%;border-collapse:collapse;font-size:10px;margin-bottom:10px"><thead><tr style="background:#f1f5f9"><th style="padding:5px 3px;text-align:left;border-bottom:2px solid #e2e8f0">#</th><th style="padding:5px 3px;text-align:left;border-bottom:2px solid #e2e8f0">Prosedur</th><th style="padding:5px 3px;text-align:left;border-bottom:2px solid #e2e8f0">Customer</th><th style="padding:5px 3px;text-align:left;border-bottom:2px solid #e2e8f0">Tarikh</th><th style="padding:5px 3px;text-align:right;border-bottom:2px solid #e2e8f0">Harga</th></tr></thead><tbody>' + d.procs.map(function(p, i) {
+        return '<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:5px 3px">' + (i+1) + '</td><td style="padding:5px 3px">' + (SVC[p.svc] ? SVC[p.svc].n : p.svc) + (p.det ? ' (' + p.det + ')' : '') + '</td><td style="padding:5px 3px">' + p.cust + '</td><td style="padding:5px 3px">' + p.date + '</td><td style="padding:5px 3px;text-align:right;font-weight:600">RM ' + p.rate + '</td></tr>';
+    }).join('') + '</tbody></table><div style="text-align:right;padding:8px 12px;background:#f0f9ff;border-radius:6px;border:1px solid #bae6fd"><span style="font-size:11px;font-weight:700;color:#0369a1">JUMLAH TOTAL: RM ' + d.total + '</span></div>';
+}
+
+/* ===== PDF HELPERS ===== */
+function drawPDFHeader(doc) {
+    var lb = getLogoB64();
+    doc.setFillColor(14,165,233); doc.rect(15, 10, 180, 2, 'F');
+    var ok = false;
+    if (lb) {
+        try { doc.addImage(lb, 'JPEG', 15, 16, 28, 28); ok = true; } catch(e) {
+            try { doc.addImage(lb, 'PNG', 15, 16, 28, 28); ok = true; } catch(e2) {}
+        }
+    }
+    if (!ok) {
+        doc.setFillColor(14,165,233); doc.rect(15, 16, 28, 28, 'F');
+        doc.setTextColor(255,255,255); doc.setFontSize(16); doc.setFont('helvetica', 'bold');
+        doc.text('AL', 29, 34, {align: 'center'});
+    }
+    doc.setTextColor(10,15,26); doc.setFontSize(15); doc.setFont('helvetica', 'bold');
+    doc.text('AL Nursing Home Procedure', 48, 24);
+    doc.setFontSize(9); doc.setFont('helvetica', 'normal'); doc.setTextColor(100,116,139);
+    doc.text('Kuala Terengganu', 48, 30);
+    doc.setFontSize(8); doc.setTextColor(148,163,184);
+    doc.text('"Prihatin, Mesra & Kompeten"', 48, 36);
+    doc.setDrawColor(14, 165, 233); doc.setLineWidth(0.6); doc.line(15, 48, 195, 48);
+}
+
+function givePDF(doc, fn) {
+    try { doc.save(fn); return true; } catch(e) {}
+    try {
+        var b = doc.output('blob');
+        var u = URL.createObjectURL(b);
+        var a = document.createElement('a');
+        a.href = u; a.download = fn;
+        a.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+        document.body.appendChild(a); a.click();
+        setTimeout(function() { if (a.parentNode) document.body.removeChild(a); URL.revokeObjectURL(u); }, 3000);
+        return true;
+    } catch(e) {}
+    try { window.open(URL.createObjectURL(doc.output('blob')), '_blank'); toast('PDF dibuka. Save dari browser.', 'inf'); return true; } catch(e) {}
+    return false;
+}
+
+/* ===== INVOICE PDF ===== */
+function dlInv() {
+    var btn = document.getElementById('btn-dl-inv');
+    if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+        alert('PDF library tidak dimuat!\nSila semak internet & refresh (F5).');
+        return;
+    }
+    if (!curInv) return toast('Tiada data invoice', 'err');
+    btn.textContent = 'Mencipta PDF...';
+    btn.style.pointerEvents = 'none';
+    var fn = 'Invoice_' + curInv.snick + '_' + curInv.id + '.pdf';
+    var ok = false;
+    try {
+        var doc = new window.jspdf.jsPDF();
+        var d = curInv;
+        var pd = new Date(d.at).toLocaleDateString('ms-MY', {day:'2-digit',month:'long',year:'numeric'});
+        drawPDFHeader(doc);
+        doc.setTextColor(14,165,233); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+        doc.text('INVOICE PEMBAYARAN AFFILIATE', 15, 56);
+        doc.setTextColor(60); doc.setFontSize(9); doc.setFont('helvetica', 'normal');
+        doc.text('Nama: ' + d.sname, 15, 65);
+        doc.text('Nickname: ' + d.snick, 15, 70);
+        doc.text('Affiliate#: ' + d.sid, 15, 75);
+        doc.text('Tarikh: ' + pd, 120, 65);
+        doc.text('No. Invoice: ' + d.id, 120, 70);
+        var y = 84;
+        doc.setFillColor(241, 245, 249); doc.rect(15, y - 4, 180, 7, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(60);
+        doc.text('#', 18, y); doc.text('Prosedur', 28, y); doc.text('Customer', 100, y); doc.text('Tarikh', 148, y); doc.text('Harga', 178, y);
+        y += 2;
+        doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(15, y, 195, y);
+        y += 4;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+        for (var i = 0; i < d.procs.length; i++) {
+            var p = d.procs[i];
+            if (y > 268) { doc.addPage(); y = 20; }
+            var sn = (SVC[p.svc] ? SVC[p.svc].n : p.svc) + (p.det ? ' (' + p.det + ')' : '');
+            try { while (doc.getTextWidth(sn) > 68 && sn.length > 5) sn = sn.substring(0, sn.length - 1); } catch(e) {}
+            var cn = p.cust;
+            try { while (doc.getTextWidth(cn) > 46 && cn.length > 3) cn = cn.substring(0, cn.length - 1); } catch(e) {}
+            doc.text(String(i + 1), 18, y); doc.text(sn, 28, y); doc.text(cn, 100, y); doc.text(p.date, 148, y); doc.text('RM ' + p.rate, 178, y);
+            doc.setDrawColor(241, 245, 249); doc.line(15, y + 2, 195, y + 2);
+            y += 6;
+        }
+        y += 6;
+        doc.setFillColor(240, 249, 255); doc.setDrawColor(186, 230, 253); doc.setLineWidth(0.5);
+        doc.rect(120, y - 4, 75, 11, 'FD');
+        doc.setTextColor(3, 105, 161); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+        doc.text('JUMLAH: RM ' + d.total, 157.5, y + 2, {align: 'center'});
+        y += 18;
+        doc.setDrawColor(226, 232, 240); doc.line(15, y, 195, y); y += 6;
+        doc.setTextColor(148, 163, 184); doc.setFontSize(8); doc.setFont('helvetica', 'italic');
+        doc.text('"Prihatin, Mesra & Kompeten"', 105, y, {align: 'center'});
+        ok = givePDF(doc, fn);
+    } catch (e) {
+        console.error('PDF Error:', e);
+        toast('Ralat: ' + e.message, 'err');
+    }
+    btn.textContent = '📥 Muat Turun PDF';
+    btn.style.pointerEvents = '';
+    if (ok) toast('PDF dimuat turun!', 'ok');
+    else toast('Gagal. Cuba Chrome browser.', 'err');
+}
+
+/* ===== CUSTOMER BILL ===== */
+function addBillRow() {
+    billRC++;
+    var id = 'br-' + billRC;
+    var r = document.createElement('div');
+    r.className = 'other-r'; r.id = id;
+    r.innerHTML = '<input class="inp" style="padding:10px;font-size:14px" placeholder="Keterangan item" oninput="calcBill()"><input type="number" class="inp" style="padding:10px;font-size:14px;max-width:100px" placeholder="RM" oninput="calcBill()"><button onclick="document.getElementById(\'' + id + '\').remove();calcBill()" style="background:none;border:none;color:#f87171;cursor:pointer;padding:6px;font-size:16px">✕</button>';
+    document.getElementById('b-rows').appendChild(r);
+}
+
+function calcBill() {
+    var t = 0;
+    var rows = document.querySelectorAll('#b-rows .other-r');
+    for (var i = 0; i < rows.length; i++) {
+        var inputs = rows[i].querySelectorAll('input');
+        t += parseFloat(inputs[1].value) || 0;
+    }
+    document.getElementById('b-total').textContent = 'RM ' + t.toFixed(2);
+}
+
+function resetBill() {
+    document.getElementById('b-name').value = '';
+    document.getElementById('b-addr').value = '';
+    document.getElementById('b-phone').value = '';
+    document.getElementById('b-rows').innerHTML = '';
+    billRC = 0;
+    calcBill();
+}
+
+function genBill() {
+    var btn = document.getElementById('btn-gen-bill');
+    if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+        alert('PDF library tidak dimuat!\nSila semak internet & refresh.');
+        return;
+    }
+    var name = document.getElementById('b-name').value.trim();
+    var addr = document.getElementById('b-addr').value.trim();
+    var phone = document.getElementById('b-phone').value.trim();
+    if (!name || !addr || !phone) return toast('Nama, alamat & telefon wajib isi', 'err');
+    var items = [], total = 0;
+    var rows = document.querySelectorAll('#b-rows .other-r');
+    for (var i = 0; i < rows.length; i++) {
+        var inputs = rows[i].querySelectorAll('input');
+        var desc = inputs[0].value.trim();
+        var price = parseFloat(inputs[1].value) || 0;
+        if (desc && price > 0) { items.push({name: desc, price: price}); total += price; }
+    }
+    if (!items.length) return toast('Tambah sekurang-kurangnya satu item', 'err');
+    var rec = {
+        type: 'cust', id: 'BIL' + Date.now(), target: name,
+        date: new Date().toISOString(), total: total, items: items, addr: addr, phone: phone
+    };
+    DB.history.push(rec);
+    save();
+    clModal('m-bill');
+    buildBillPDF(rec);
+}
+
+function buildBillPDF(rec) {
+    var ok = false;
+    try {
+        var doc = new window.jspdf.jsPDF();
+        var td = new Date(rec.date).toLocaleDateString('ms-MY', {day:'2-digit',month:'long',year:'numeric'});
+        drawPDFHeader(doc);
+        doc.setTextColor(14, 165, 233); doc.setFontSize(11); doc.setFont('helvetica', 'bold');
+        doc.text('BIL PELANGGAN', 15, 56);
+        doc.setTextColor(60); doc.setFontSize(9); doc.setFont('helvetica', 'normal');
+        doc.text('Nama: ' + rec.target, 15, 65);
+        doc.text('No. Telefon: ' + rec.phone, 15, 70);
+        doc.text('Alamat: ' + rec.addr, 15, 75);
+        doc.text('Tarikh: ' + td, 120, 65);
+        doc.text('No. Bil: ' + rec.id, 120, 70);
+        var y = 84;
+        doc.setFillColor(241, 245, 249); doc.rect(15, y - 4, 180, 7, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(60);
+        doc.text('#', 18, y); doc.text('Keterangan', 28, y); doc.text('Harga (RM)', 175, y);
+        y += 2;
+        doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(15, y, 195, y);
+        y += 4;
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+        for (var i = 0; i < rec.items.length; i++) {
+            var it = rec.items[i];
+            if (y > 268) { doc.addPage(); y = 20; }
+            var dn = it.name;
+            try { while (doc.getTextWidth(dn) > 140 && dn.length > 5) dn = dn.substring(0, dn.length - 1); } catch(e) {}
+            doc.text(String(i + 1), 18, y); doc.text(dn, 28, y); doc.text(it.price.toFixed(2), 175, y);
+            doc.setDrawColor(241, 245, 249); doc.line(15, y + 2, 195, y + 2);
+            y += 6;
+        }
+        y += 6;
+        doc.setFillColor(240, 249, 255); doc.setDrawColor(186, 230, 253); doc.setLineWidth(0.5);
+        doc.rect(120, y - 4, 75, 11, 'FD');
+        doc.setTextColor(3, 105, 161); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+        doc.text('JUMLAH: RM ' + rec.total.toFixed(2), 157.5, y + 2, {align: 'center'});
+        y += 18;
+        doc.setDrawColor(226, 232, 240); doc.line(15, y, 195, y); y += 6;
+        doc.setTextColor(60); doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+        doc.text('Terima kasih kerana memilih perkhidmatan kami.', 105, y, {align: 'center'});
+        y += 4;
+        doc.setTextColor(14, 165, 233); doc.setFont('helvetica', 'italic');
+        doc.text('"Prihatin, Mesra & Kompeten"', 105, y, {align: 'center'});
+        ok = givePDF(doc, 'Bil_' + rec.target.replace(/\s+/g, '_') + '.pdf');
+    } catch (e) {
+        console.error('Bill PDF Error:', e);
+        toast('Ralat: ' + e.message, 'err');
+    }
+    if (ok) toast('Bil PDF dimuat turun!', 'ok');
+    else toast('Gagal. Cuba Chrome browser.', 'err');
+}
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded', function() {
+    showV('v-home');
+    initDefaultLogo();
+    preloadPdfLogo();
+    try { lucide.createIcons(); } catch(e) {}
+});
+</script>
+</body>
+</html>
